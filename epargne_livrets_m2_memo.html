@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mémo — Les livrets et l'épargne logement</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cambria&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --prune:#8C1E70; --prune-dark:#5E1349; --prune-light:#F4E6EE;
+    --vert:#283C28; --gris:#3C3C3C; --gris-moy:#8A7A85; --trame:#E8DCE5; --fond:#FAF6F8;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:#fff;color:var(--gris);font-family:'Karla',Calibri,system-ui,sans-serif;font-size:15px;line-height:1.5;}
+  .page{max-width:1000px;margin:0 auto;padding:26px 22px 60px;}
+  header.top{border:2px solid var(--prune);border-radius:8px;padding:16px 20px;margin-bottom:8px;}
+  header.top .marque{font-family:Cambria,Georgia,serif;font-weight:700;font-size:1.15rem;color:var(--prune);margin:0 0 2px;}
+  header.top h1{font-family:Cambria,Georgia,serif;font-weight:400;font-size:1.5rem;color:var(--prune);margin:0;}
+  header.top h1 em{font-style:italic;font-weight:700;}
+  .maj{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:.82rem;color:var(--gris-moy);margin:10px 0 22px;}
+  .badge{display:inline-block;padding:3px 9px;border-radius:11px;font-size:.74rem;font-weight:700;letter-spacing:.02em;}
+  .badge.live{background:#E7F3EC;color:#1F5537;border:1px solid #BFE0CC;}
+  .badge.local{background:#FDF3E7;color:#8A5A00;border:1px solid #E9D3AC;}
+  .badge.wait{background:#EFEFEF;color:#666;border:1px solid #DDD;}
+  h2.sec{background:var(--prune-dark);color:#fff;font-family:Cambria,Georgia,serif;font-size:1.05rem;font-weight:700;
+         margin:26px 0 0;padding:9px 16px;border-radius:6px 6px 0 0;}
+  .bloc{border:1px solid var(--trame);border-top:none;border-radius:0 0 6px 6px;padding:16px 16px 6px;}
+  table{width:100%;border-collapse:collapse;margin-bottom:12px;}
+  th{background:var(--prune);color:#fff;font-size:.8rem;font-weight:700;text-align:left;padding:9px 10px;border:1px solid var(--prune);}
+  td{padding:8px 10px;border:1px solid var(--trame);font-size:.87rem;vertical-align:middle;}
+  tbody tr:nth-child(odd) td{background:var(--fond);}
+  td.produit{font-weight:700;color:var(--prune-dark);background:var(--prune-light)!important;}
+  td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;}
+  td.centre{text-align:center;}
+  .note{font-size:.8rem;color:var(--gris-moy);font-style:italic;margin:0 0 14px;}
+  ul{margin:6px 0 14px;padding-left:20px;}
+  li{margin-bottom:5px;font-size:.88rem;}
+  .encadre{background:var(--prune-light);border-radius:6px;padding:12px 15px;margin:6px 0 14px;font-size:.87rem;}
+  .encadre .t{font-weight:700;color:var(--prune-dark);text-transform:uppercase;font-size:.74rem;letter-spacing:.06em;display:block;margin-bottom:5px;}
+  .formule{background:var(--vert);color:#fff;border-radius:6px;padding:12px 15px;text-align:center;font-size:.98rem;margin:10px 0 14px;}
+  .exemple{border-left:3px solid var(--prune);background:var(--fond);padding:10px 14px;margin:6px 0 14px;font-size:.87rem;}
+  footer.bot{margin-top:34px;padding-top:12px;border-top:1px solid var(--trame);text-align:center;font-size:.72rem;color:var(--gris-moy);line-height:1.6;}
+  .err{background:#FBF1F1;border:1px solid #EDD2D2;color:#8D2F2F;padding:10px 14px;border-radius:6px;font-size:.85rem;margin-bottom:14px;display:none;}
+  .err.show{display:block;}
+  @media print{
+    body{font-size:12px;} .page{padding:0;max-width:none;}
+    h2.sec{page-break-after:avoid;} table{page-break-inside:avoid;}
+    .bloc{page-break-inside:avoid;} .maj{margin-bottom:12px;}
+  }
+.imprimer{display:inline-block;background:var(--prune);color:#fff;border:0;padding:8px 14px;border-radius:4px;font-size:14px;cursor:pointer;margin:0 0 6px}.imprimer:hover{background:var(--prune-dark)}@media print{.imprimer{display:none}}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="top">
+    <p class="marque">Les fiches Mémo TMK Performances</p>
+    <h1><em>« Les livrets et l'épargne logement »</em></h1>
+  </header>
+
+  <button class="imprimer" type="button" onclick="window.print()">Imprimer ou enregistrer en PDF</button>
+  <div class="maj">
+    <span id="badge" class="badge wait">Chargement des valeurs…</span>
+    <span id="majtxt">Valeurs en vigueur au <b id="dateref">—</b> · fiche générée le <b id="dategen">—</b></span>
+  </div>
+
+  <div class="err" id="err"></div>
+
+  <!-- ================= I ================= -->
+  <h2 class="sec">I — Taux, plafonds et fiscalité des livrets</h2>
+  <div class="bloc">
+    <table>
+      <thead>
+        <tr>
+          <th>Placement</th>
+          <th style="text-align:right">Dépôt à l'ouverture</th>
+          <th style="text-align:right">Plafond de versements</th>
+          <th style="text-align:right">Taux d'intérêt brut</th>
+          <th>Fiscalité</th>
+        </tr>
+      </thead>
+      <tbody id="tbl-livrets"></tbody>
+    </table>
+    <p class="note">
+      LDDS : livret de développement durable et solidaire · CEL : compte épargne logement ·
+      PEL : plan d'épargne logement · LEP : livret d'épargne populaire.
+      Les plafonds s'entendent hors capitalisation des intérêts : le solde peut les dépasser.
+    </p>
+  </div>
+
+  <!-- ================= II ================= -->
+  <h2 class="sec">II — Bon à savoir</h2>
+  <div class="bloc">
+    <p style="font-weight:700;color:var(--prune-dark);margin:2px 0 6px;">Livret A</p>
+    <ul>
+      <li>La distribution du livret A est généralisée depuis 2009.</li>
+      <li>Une personne, mineure ou majeure, ne peut détenir qu'un seul livret A.</li>
+      <li>L'épargne est disponible à tout moment et un prélèvement peut y être domicilié.</li>
+      <li>Les fonds collectés financent principalement le logement social et le prêt aux petites et moyennes entreprises.</li>
+      <li>La double ou triple détention expose à la fiscalisation des intérêts, à des pénalités de retard sur l'impôt dû et à une amende de <span id="amende">2 %</span> des sommes épargnées.</li>
+    </ul>
+
+    <p style="font-weight:700;color:var(--prune-dark);margin:12px 0 6px;">LEP</p>
+    <ul>
+      <li>L'ouverture est soumise à une condition de revenu fiscal de référence, vérifiée chaque année.</li>
+      <li><span id="lep-ecart">Le taux servi résulte d'un coup de pouce : la formule réglementaire aurait donné un taux inférieur.</span></li>
+    </ul>
+
+    <p style="font-weight:700;color:var(--prune-dark);margin:12px 0 6px;">PEL</p>
+    <ul>
+      <li>Le taux est fixé à l'ouverture et garanti pendant toute la durée du plan : deux PEL ouverts à deux années différentes ne servent pas le même taux.</li>
+      <li id="pel-versements">Le versement annuel minimum est fractionnable en mensualités, trimestres ou semestres.</li>
+      <li id="pel-durees">Les versements cessent au bout de dix ans et le plan prend fin au bout de quinze ans.</li>
+      <li>Les intérêts sont soumis à l'impôt sur le revenu pour les plans ouverts depuis le 1<sup>er</sup> janvier 2018.</li>
+      <li>Un retrait entraîne la clôture du plan.</li>
+      <li><b>Point d'actualité :</b> <span id="pel-actu">les premiers PEL soumis à la durée maximale, ouverts à partir de mars 2011, arrivent à échéance depuis mars 2026.</span></li>
+    </ul>
+    <table style="margin-top:4px"><thead><tr><th>Plans ouverts</th><th style="text-align:right">Taux brut, garanti jusqu'au terme</th></tr></thead><tbody id="tbl-pel"></tbody></table>
+    <ul style="display:none">
+    </ul>
+
+    <p style="font-weight:700;color:var(--prune-dark);margin:12px 0 6px;">Livret Jeune</p>
+    <ul>
+      <li id="lj-age">Il s'ouvre aux jeunes de 12 à 25 ans et se clôture au plus tard le 31 décembre de l'année qui suit leur 25<sup>e</sup> anniversaire.</li>
+      <li>Son taux est fixé par chaque banque, sans pouvoir être inférieur à celui du livret A : deux banques peuvent servir des taux différents.</li>
+      <li>Il se cumule avec le livret A et le LDDS.</li>
+    </ul>
+
+    <p style="font-weight:700;color:var(--prune-dark);margin:12px 0 6px;">Livret bancaire</p>
+    <ul>
+      <li>Proposé par chaque banque sous son propre nom commercial, il n'est pas réglementé : ses intérêts sont soumis à l'impôt sur le revenu et aux prélèvements sociaux.</li>
+      <li>Il vient après les livrets réglementés dans l'ordre de conseil, quel que soit le taux affiché — surtout s'il s'agit d'un taux promotionnel de quelques mois.</li>
+    </ul>
+
+    <p style="font-weight:700;color:var(--prune-dark);margin:12px 0 6px;">Plan épargne avenir climat</p>
+    <ul>
+      <li id="peac-1">Ouvert aux jeunes de moins de 21 ans, avec un plafond de versements de 22 950 €.</li>
+      <li id="peac-2">Ce n'est pas un livret : l'épargne est investie en titres financiers et le capital n'est pas garanti. Les fonds sont bloqués jusqu'à la majorité, et 5 ans au minimum.</li>
+    </ul>
+
+    <p style="font-weight:700;color:var(--prune-dark);margin:12px 0 6px;">CEL</p>
+    <ul>
+      <li>Les fonds restent disponibles, contrairement au PEL : un retrait n'entraîne pas la clôture.</li>
+      <li>Les intérêts sont soumis à l'impôt sur le revenu pour les comptes ouverts depuis le 1<sup>er</sup> janvier 2018.</li>
+    </ul>
+
+    <div class="encadre">
+      <span class="t">Le réflexe d'arbitrage</span>
+      Les intérêts des livrets réglementés — livret A, LDDS, LEP et livret Jeune — sont exonérés d'impôt sur le revenu <b>et</b> de prélèvements sociaux ;
+      ceux du CEL et du PEL ne le sont pas. Un rendement affiché plus élevé sur un support fiscalisé
+      ne fait pas nécessairement mieux, une fois l'impôt et les prélèvements sociaux déduits. On compare des rendements
+      nets, jamais des taux bruts.
+    </div>
+  </div>
+
+  <!-- ================= III ================= -->
+  <h2 class="sec">III — Le calcul des intérêts à la quinzaine</h2>
+  <div class="bloc">
+    <ul>
+      <li id="q-regle">L'épargne produit des intérêts par quinzaine : du 1<sup>er</sup> au 15 du mois, puis du 16 au dernier jour.</li>
+      <li id="q-nb">Il y a 24 quinzaines dans une année.</li>
+      <li>Une somme versée en cours de quinzaine ne produit d'intérêts qu'à partir de la quinzaine suivante, entièrement écoulée.</li>
+      <li>Une somme retirée cesse de produire des intérêts à la fin de la quinzaine précédant le retrait.</li>
+      <li>Les intérêts sont capitalisés au 31 décembre : ils s'ajoutent au capital et produisent à leur tour des intérêts.</li>
+    </ul>
+
+    <div class="formule">
+      Intérêts de la quinzaine&nbsp;&nbsp;=&nbsp;&nbsp;solde du livret&nbsp;&nbsp;×&nbsp;&nbsp;taux d'intérêt&nbsp;/&nbsp;<span id="q-div">24</span>
+    </div>
+
+    <div class="exemple">
+      <b>Exemple 1.</b> Monsieur A. dépose 200 € sur son livret A le 12 juillet et les retire le 27 août.
+      Le dépôt du 12 juillet ne commence à produire qu'à compter du <b>16 juillet</b>. Le retrait du 27 août
+      interrompt la quinzaine en cours. La banque calcule donc les intérêts sur <b>deux quinzaines</b> :
+      du 16 au 31 juillet, puis du 1<sup>er</sup> au 15 août.
+    </div>
+
+    <div class="exemple">
+      <b>Exemple 2.</b> Le 17 septembre, Madame B. verse 150 € sur son livret A et n'y touche plus jusqu'au 15 octobre.
+      Son solde s'établit alors à 5 280 €. Les intérêts d'une quinzaine se calculent ainsi :
+      <span id="ex2">5 280 € × taux / 24</span>.
+    </div>
+
+    <div class="encadre">
+      <span class="t">L'erreur classique</span>
+      Confondre la date du versement et la date de départ des intérêts. Un versement le 12 du mois ne produit
+      qu'à partir du 16 : quatre jours d'épargne ne rapportent rien. C'est ce qui explique le conseil de verser
+      en fin de quinzaine et de retirer en début de quinzaine.
+    </div>
+  </div>
+
+  <footer class="bot">
+    TMK Performances - N° Siret : 49841924100027 - Code NAF : 8559A<br>
+    <span id="src-note"></span>
+  </footer>
+</div>
+
+<script>
+/* =====================================================================
+   Fiche mémo générée à partir de parametres_epargne (Supabase).
+   Les valeurs ne sont jamais écrites en dur dans la page : elles sont
+   lues en direct, avec repli sur les valeurs locales ci-dessous si
+   l'appel échoue. Le badge en haut de page indique la source utilisée.
+   ===================================================================== */
+
+const SUPABASE_URL = "https://ibkvyjlglwufxvzxnysa.supabase.co";
+const SUPABASE_KEY = "sb_publishable_xUfZHSOHf4TnBRRyzU_qJA_TcXIMSKX";
+const TABLE = "parametres_epargne";
+
+/* Repli local — valeurs au 30/07/2026, dans la convention de la base :
+   les taux sont en décimal, les montants en euros. */
+const LOCAL = {
+  arbitrage_taux_livret_a:0.017, livret_a_plafond:22950, livret_a_depot_ouverture:1.50,
+  arbitrage_taux_ldds:0.017,     ldds_plafond:12000,     ldds_depot_ouverture:15,
+  arbitrage_taux_lep:0.025,      lep_plafond:10000,      lep_depot_ouverture:30, lep_taux_formule:0.019,
+  livret_jeune_taux_plancher:0.017, livret_jeune_plafond:1600, livret_jeune_depot_ouverture:10,
+  arbitrage_taux_cel:0.01,       cel_plafond:15300,      cel_depot_ouverture:300,
+  pel_taux_2026:0.02, pel_taux_2025:0.0175, pel_taux_2024:0.0225,
+  pel_taux_2023:0.02, pel_taux_2016_2022:0.01, pel_taux_pret_2026:0.032,
+  pel_plafond:61200, pel_versement_initial_min:225, pel_versement_annuel_min:540,
+  pel_versement_mensuel_min:45, pel_versement_trimestriel_min:135, pel_versement_semestriel_min:270,
+  pel_duree_max_annees:10, pel_duree_plan_max_annees:15,
+  interets_quinzaines_par_an:24, livret_a_amende_taux:0.02,
+  livret_jeune_age_min:12, livret_jeune_age_max:25,
+  peac_plafond:22950, peac_age_max_souscription:21, peac_duree_blocage_min:5, peac_age_cloture:30
+};
+const LOCAL_DATE = "2026-08-01";
+
+const eur = n => (n === undefined || n === null) ? "—" :
+  n.toLocaleString("fr-FR", {minimumFractionDigits: (n % 1 ? 2 : 0), maximumFractionDigits: 2}) + " €";
+/* Les taux sont stockés en décimal dans parametres_epargne (0.017 = 1,70 %),
+   avec l'unité notée « % ». On convertit à l'affichage. */
+const pct = n => (n === undefined || n === null) ? "—" :
+  (n * 100).toLocaleString("fr-FR", {minimumFractionDigits: 2, maximumFractionDigits: 2}) + " %";
+
+function rendre(P, dateEffet, source) {
+  const EXO = "Ni impôt sur le revenu, ni prélèvements sociaux";
+  const FISC = "Impôt sur le revenu si ouverture depuis 2018, et prélèvements sociaux";
+
+  const lignes = [
+    ["Livret A",     P.livret_a_depot_ouverture,      P.livret_a_plafond,     pct(P.arbitrage_taux_livret_a),                EXO],
+    ["Livret Bleu",  P.livret_a_depot_ouverture,      P.livret_a_plafond,     pct(P.arbitrage_taux_livret_a) +
+                     "<br><span style='font-size:.78rem;color:#8A7A85'>aligné sur le livret A</span>",                       EXO],
+    ["LDDS",         P.ldds_depot_ouverture,          P.ldds_plafond,         pct(P.arbitrage_taux_ldds),                    EXO],
+    ["LEP",          P.lep_depot_ouverture,           P.lep_plafond,          pct(P.arbitrage_taux_lep),                     EXO],
+    ["Livret Jeune", P.livret_jeune_depot_ouverture,  P.livret_jeune_plafond,
+                     "au moins " + pct(P.livret_jeune_taux_plancher),                                                        EXO],
+    ["CEL",          P.cel_depot_ouverture,           P.cel_plafond,          pct(P.arbitrage_taux_cel),                     FISC],
+    ["PEL",          P.pel_versement_initial_min,     P.pel_plafond,
+                     pct(P.pel_taux_2026) + "<br><span style='font-size:.78rem;color:#8A7A85'>plans ouverts en 2026</span>",  FISC],
+  ];
+
+  document.getElementById("tbl-livrets").innerHTML = lignes.map(l =>
+    "<tr><td class='produit'>" + l[0] + "</td>" +
+    "<td class='num'>" + eur(l[1]) + "</td>" +
+    "<td class='num'>" + eur(l[2]) + "</td>" +
+    "<td class='num'>" + l[3] + "</td>" +
+    "<td>" + l[4] + "</td></tr>").join("");
+
+  document.getElementById("lep-ecart").innerHTML =
+    "Le taux servi de " + pct(P.arbitrage_taux_lep) + " résulte d'un coup de pouce : la formule réglementaire aurait donné " +
+    pct(P.lep_taux_formule) + ".";
+  document.getElementById("pel-versements").innerHTML =
+    "Le versement annuel minimum est de " + eur(P.pel_versement_annuel_min) + ", fractionnable en " +
+    eur(P.pel_versement_mensuel_min) + " par mois, " + eur(P.pel_versement_trimestriel_min) + " par trimestre ou " +
+    eur(P.pel_versement_semestriel_min) + " par semestre.";
+  document.getElementById("pel-durees").innerHTML =
+    "Les versements cessent au bout de " + P.pel_duree_max_annees + " ans et le plan prend fin au bout de " +
+    P.pel_duree_plan_max_annees + " ans.";
+  document.getElementById("amende").textContent = pct(P.livret_a_amende_taux).replace(",00", "");
+  document.getElementById("pel-actu").innerHTML =
+    "les premiers PEL soumis à la limite de " + P.pel_duree_plan_max_annees + " ans, ouverts à partir de mars 2011, arrivent à échéance depuis mars 2026.";
+  document.getElementById("tbl-pel").innerHTML = [
+    ["du 1<sup>er</sup> août 2016 au 31 décembre 2022", P.pel_taux_2016_2022],
+    ["en 2023", P.pel_taux_2023], ["en 2024", P.pel_taux_2024], ["en 2025", P.pel_taux_2025],
+    ["depuis le 1<sup>er</sup> janvier 2026", P.pel_taux_2026]
+  ].map(l => "<tr><td>" + l[0] + "</td><td class='num'>" + pct(l[1]) + "</td></tr>").join("");
+  document.getElementById("lj-age").innerHTML =
+    "Il s'ouvre aux jeunes de " + P.livret_jeune_age_min + " à " + P.livret_jeune_age_max +
+    " ans et se clôture au plus tard le 31 décembre de l'année qui suit leur " + P.livret_jeune_age_max + "<sup>e</sup> anniversaire.";
+  document.getElementById("peac-1").innerHTML =
+    "Ouvert aux jeunes de moins de " + P.peac_age_max_souscription + " ans, avec un plafond de versements de " + eur(P.peac_plafond) + ".";
+  document.getElementById("peac-2").innerHTML =
+    "Ce n'est pas un livret : l'épargne est investie en titres financiers et le capital n'est pas garanti. " +
+    "Les fonds sont bloqués jusqu'à la majorité, et " + P.peac_duree_blocage_min + " ans au minimum.";
+  document.getElementById("q-nb").innerHTML =
+    "Il y a " + P.interets_quinzaines_par_an + " quinzaines dans une année.";
+  document.getElementById("q-div").textContent = P.interets_quinzaines_par_an;
+  document.getElementById("ex2").innerHTML =
+    "5 280 € × " + pct(P.arbitrage_taux_livret_a) + " / " + P.interets_quinzaines_par_an + " = <b>" +
+    (5280 * P.arbitrage_taux_livret_a / P.interets_quinzaines_par_an).toLocaleString("fr-FR",
+      {minimumFractionDigits: 2, maximumFractionDigits: 2}) + " €</b>";
+
+  const d = new Date(dateEffet);
+  document.getElementById("dateref").textContent =
+    isNaN(d) ? dateEffet : d.toLocaleDateString("fr-FR", {day:"numeric", month:"long", year:"numeric"});
+  document.getElementById("dategen").textContent =
+    new Date().toLocaleDateString("fr-FR", {day:"numeric", month:"long", year:"numeric"});
+  document.getElementById("src-note").textContent = source;
+}
+
+function badge(type, texte) {
+  const b = document.getElementById("badge");
+  b.className = "badge " + type;
+  b.textContent = texte;
+}
+
+async function charger() {
+  const cles = Object.keys(LOCAL);
+  const base = SUPABASE_URL + "/rest/v1/" + TABLE +
+    "?select=cle,valeur,date_effet&cle=in.(" + cles.join(",") + ")";
+
+  /* Deux façons de présenter la clé. La première est celle retenue pour les
+     autres outils du parcours ; la seconde est celle que recommande Supabase
+     pour les clés publiables. On essaie l'une puis l'autre. */
+  async function lire() {
+    if (SUPABASE_KEY.startsWith("__")) throw new Error("clé non renseignée");
+    let r = await fetch(base + "&apikey=" + encodeURIComponent(SUPABASE_KEY));
+    if (!r.ok) {
+      r = await fetch(base, { headers: { apikey: SUPABASE_KEY,
+                                         Authorization: "Bearer " + SUPABASE_KEY } });
+    }
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    return r.json();
+  }
+
+  try {
+    const data = await lire();
+    if (!Array.isArray(data)) throw new Error("réponse inattendue");
+    if (!data.length) {
+      rendre(LOCAL, LOCAL_DATE, "Valeurs de repli — la base a répondu sans aucune ligne");
+      badge("local", "Valeurs de repli");
+      const e = document.getElementById("err");
+      e.className = "err show";
+      e.innerHTML = "<b>Les valeurs à jour n'ont pas pu être lues.</b> La fiche affiche les valeurs de repli : signalez-le à votre formateur.";
+      return;
+    }
+    const P = Object.assign({}, LOCAL);
+    let dmax = null;
+    data.forEach(l => {
+      const v = parseFloat(l.valeur);
+      if (!isNaN(v)) P[l.cle] = v;
+      if (l.date_effet && (!dmax || l.date_effet > dmax)) dmax = l.date_effet;
+    });
+    const manquantes = cles.filter(c => !data.some(l => l.cle === c));
+    rendre(P, dmax || LOCAL_DATE,
+      "Valeurs lues dans " + TABLE + (manquantes.length ? " — " + manquantes.length + " clé(s) absente(s), valeur de repli utilisée" : ""));
+    badge("live", manquantes.length ? "Valeurs à jour (" + manquantes.length + " en repli)" : "Valeurs à jour depuis la base");
+    if (manquantes.length) {
+      const e = document.getElementById("err");
+      e.className = "err show";
+      e.innerHTML = "<b>Certaines valeurs n'ont pas pu être lues</b> et sont remplacées par leur valeur de repli : signalez-le à votre formateur.";
+    }
+  } catch (e) {
+    rendre(LOCAL, LOCAL_DATE, "Valeurs de repli intégrées à la page — la base n'a pas répondu");
+    badge("local", "Valeurs de repli");
+    const el = document.getElementById("err");
+    el.className = "err show";
+    el.innerHTML = "<b>Lecture de la base impossible</b> (" + e.message +
+      "). La fiche affiche les valeurs de repli arrêtées au 1<sup>er</sup> août 2026.";
+  }
+}
+charger();
+</script>
+</body>
+</html>
